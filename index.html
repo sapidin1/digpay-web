@@ -227,6 +227,7 @@
       <div class="soctask"><span>🌍 Chat group — join DigPay Global</span><button id="socBtn_group" type="button">Open</button></div>
       <div class="soctask"><span>▶️ YouTube — subscribe &amp; like</span><button id="socBtn_youtube" type="button">Open</button></div>
       <div class="soctask"><span>💼 LinkedIn — follow DigPay</span><button id="socBtn_linkedin" type="button">Open</button></div>
+      <div class="soctask"><span>🎵 TikTok — follow @digpaymine</span><button id="socBtn_tiktok" type="button">Open</button></div>
     </div>
     <div class="msg" id="socialMsg"></div>
   </section>
@@ -355,6 +356,7 @@
       <a class="socbtn" href="https://chat.whatsapp.com/DZUUaIlTb3e0LEqq7Dltb4" target="_blank" rel="noopener">💬 WhatsApp — DigPay Indonesia</a>
       <a class="socbtn" href="https://t.me/DigpaymineGlobal" target="_blank" rel="noopener">🌍 Telegram Group — DigPay Global</a>
       <a class="socbtn" href="https://www.youtube.com/@digpaymine" target="_blank" rel="noopener">▶️ YouTube — @digpaymine</a>
+      <a class="socbtn" href="https://www.tiktok.com/@digpaymine" target="_blank" rel="noopener">🎵 TikTok — @digpaymine</a>
     </div>
   </section>
 
@@ -516,7 +518,8 @@ const SOCIAL_TASKS = [
   { key: "instagram", label: "📸 Instagram — follow @digpaymine",  url: "https://instagram.com/digpaymine" },
   { key: "group",     label: "🌍 Chat group — join DigPay Global", url: "https://t.me/DigpaymineGlobal" },
   { key: "youtube",   label: "▶️ YouTube — subscribe & like",      url: "https://www.youtube.com/@digpaymine" },
-  { key: "linkedin",  label: "💼 LinkedIn — follow DigPay",       url: "https://www.linkedin.com/in/digpay-teknologi-indonesia-145203455/" }
+  { key: "linkedin",  label: "💼 LinkedIn — follow DigPay",       url: "https://www.linkedin.com/in/digpay-teknologi-indonesia-145203455/" },
+  { key: "tiktok",    label: "🎵 TikTok — follow @digpaymine",    url: "https://www.tiktok.com/@digpaymine" }
 ];
 const socialGates = {};
 SOCIAL_TASKS.forEach(t => { socialGates[t.key] = makeGate("dp_soc_gate_" + t.key, 10); });
