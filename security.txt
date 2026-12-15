@@ -1,0 +1,10 @@
+# DigPay security contact / Kontak keamanan DigPay
+# PT DIGPAY TEKNOLOGI INDONESIA
+# Report security issues or impersonation to the contact below.
+# Laporkan masalah keamanan atau peniruan ke kontak di bawah ini.
+# No bug bounty is offered or promised. / Tidak ada bug bounty yang ditawarkan atau dijanjikan.
+Contact: mailto:digpaymine@gmail.com
+Expires: 2027-12-15T00:00:00.000Z
+Preferred-Languages: id, en
+Canonical: https://sapidin1.github.io/digpay-web/security.txt
+Policy: https://sapidin1.github.io/digpay-web/legal.html
