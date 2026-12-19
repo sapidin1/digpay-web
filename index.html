@@ -7,12 +7,12 @@
 <meta name="theme-color" content="#0b0f0c" />
 <meta name="description" content="DigPay — mine points on the web, earn DIGP. Free tap-to-mine sessions, no seed phrases." />
 <link rel="icon" type="image/png" href="logo.png" />
-<meta property="og:title" content="DigPay — Web Mining for DIGP" />
+<meta property="og:title" content="DigPayMine — Loyalty Points & Payment Onboarding" />
 <meta property="og:description" content="Mine points in free 4-hour tap sessions, recorded server-side. No seed phrases. Points convert to DIGP at launch." />
 <meta property="og:image" content="https://digpay.netlify.app/og.jpg" />
 <meta property="og:url" content="https://digpay.netlify.app/" />
 <meta name="twitter:card" content="summary_large_image" />
-<title>DigPay — Web Mining for DIGP</title>
+<title>DigPayMine — Loyalty Points & Payment Onboarding</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet" />
@@ -125,7 +125,7 @@
 
   <!-- AUTH -->
   <section class="card" id="authCard">
-    <h2 id="authTitle">Start mining</h2>
+    <h2 id="authTitle">Start earning points</h2>
     <p class="sub">One free account per person. DigPay never asks for seed phrases or private keys.</p>
     <div class="tabs">
       <button id="tabSignup" class="on" type="button">Sign up</button>
@@ -163,7 +163,7 @@
   <!-- MINING PANEL -->
   <section class="card hidden" id="mineCard">
     <div class="rowline">
-      <h2>Your mining</h2>
+      <h2>Your points</h2>
       <button class="logout" id="logoutBtn" type="button">Log out</button>
     </div>
     <p class="sub" id="mineEmail"></p>
@@ -185,7 +185,7 @@
       <div style="height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:6px">
         <div id="levelBar" style="height:100%;width:0%;background:linear-gradient(90deg,#f5b942,#ffd97a);border-radius:99px;transition:width .4s"></div>
       </div>
-      <p class="sub" style="margin-top:8px">Your lifetime points (mining + level bonuses) set your level: Beginner 0 · Miner 100 · Bronze 500 · Silver 2,000 · Gold 10,000 · Platinum 50,000 · Diamond 200,000 · Legend 1,000,000. Every level-up pays a one-time bonus with the claim that reaches it — Miner +10, Bronze +25, Silver +50, Gold +100, Platinum +250, Diamond +500, Legend +1,000.</p>
+      <p class="sub" style="margin-top:8px">Your lifetime points (sessions + level bonuses) set your level: Beginner 0 · Miner 100 · Bronze 500 · Silver 2,000 · Gold 10,000 · Platinum 50,000 · Diamond 200,000 · Legend 1,000,000. Every level-up pays a one-time bonus with the claim that reaches it — Miner +10, Bronze +25, Silver +50, Gold +100, Platinum +250, Diamond +500, Legend +1,000.</p>
     </div>
 
     <div id="noSession">
@@ -217,7 +217,7 @@
   <!-- DAILY ADS -->
   <section class="card hidden" id="adsCard">
     <h2>📺 Daily sponsor ads</h2>
-    <p class="sub">While your mining session is running, open sponsor pages for extra points: <b style="color:var(--text)">+1 point per ad</b>, up to <b style="color:var(--text)">20 ads a day</b>. Tap the button, spend a few seconds on the sponsor page, then come back — the button verifies the visit before the point is paid.</p>
+    <p class="sub">While your points session is running, open sponsor pages for extra points: <b style="color:var(--text)">+1 point per ad</b>, up to <b style="color:var(--text)">20 ads a day</b>. Tap the button, spend a few seconds on the sponsor page, then come back — the button verifies the visit before the point is paid.</p>
     <div class="countlbl" id="adsProgress" style="margin:12px 0 8px">0/20 today</div>
     <button class="btn ghost" id="dailyAdBtn" type="button">📺 Watch ad — +1 point</button>
     <div class="msg" id="adsMsg"></div>
@@ -226,14 +226,14 @@
   <!-- DAILY SOCIAL TASKS -->
   <section class="card hidden" id="socialCard">
     <h2>🤝 Daily social tasks</h2>
-    <p class="sub">Follow DigPay on every channel — <b style="color:var(--text)">+1 point per task</b>, once a day each, while your mining session is running. <b style="color:var(--text)">Points are paid only after your membership is verified</b> — visiting a page is not enough. Telegram tasks are checked automatically by our bot; for the other channels, submit your username/number and our admin checks it against the real member/follower list.</p>
+    <p class="sub">Follow DigPayMine on every channel — <b style="color:var(--text)">+1 point per task</b>, once a day each, while your points session is running. <b style="color:var(--text)">Points are paid only after your membership is verified</b> — visiting a page is not enough. Telegram tasks are checked automatically by our bot; for the other channels, submit your username/number and our admin checks it against the real member/follower list.</p>
     <div style="margin-top:8px" id="socialList"></div>
     <div class="msg" id="socialMsg"></div>
   </section>
   <!-- ADMIN: SOCIAL PROOF REVIEW (only shown for the DigPay admin login) -->
   <section class="card hidden" id="adminCard">
     <h2>🛡️ Admin — social proof review</h2>
-    <p class="sub">Pending proofs from users. Check each handle against the real follower/member list, then approve or reject. Approving credits today's +1 point when their mining session is running.</p>
+    <p class="sub">Pending proofs from users. Check each handle against the real follower/member list, then approve or reject. Approving credits today's +1 point when their points session is running.</p>
     <div id="adminProofList" style="margin-top:8px"></div>
     <div class="msg" id="adminMsg"></div>
     <button class="btn ghost" id="adminRefreshBtn" type="button" style="margin-top:10px">↻ Refresh list</button>
@@ -243,7 +243,7 @@
   <!-- PAYMENTS — COMING SOON -->
   <section class="card hidden" id="payCard">
     <h2>💳 Payments — coming soon</h2>
-    <p class="sub">DigPay is growing from mining into real payments. These services are in preparation and will open step by step as DigPay grows — each one opens when it is ready and fully supported.</p>
+    <p class="sub">DigPay is growing from loyalty points into real payments. These services are in preparation and will open step by step as DigPay grows — each one opens when it is ready and fully supported.</p>
     <div style="margin-top:8px">
       <div class="soctask" style="border-top:none"><span>📱 Mobile credit &amp; data (pulsa)</span><span class="soonbadge">Soon</span></div>
       <div class="soctask"><span>⚡ Electricity tokens (PLN)</span><span class="soonbadge">Soon</span></div>
@@ -253,7 +253,7 @@
       <div class="soctask"><span>🔁 DIGP conversion &amp; withdrawal</span><span class="soonbadge">Soon</span></div>
       <div class="soctask"><span>🛒 Buy &amp; sell DIGP — in-app only</span><span class="soonbadge">Soon</span></div>
     </div>
-    <p class="sub" style="margin-top:10px">Keep mining and growing your network — the payment services will reward the community that built DigPay.</p>
+    <p class="sub" style="margin-top:10px">Keep earning points and growing your network — the payment services will reward the community that built DigPay.</p>
   </section>
 
   <!-- REFERRAL -->
@@ -264,7 +264,7 @@
       <input id="myRef" type="text" readonly value="—" />
       <button id="copyRef" type="button">Copy link</button>
     </div>
-    <p class="sub" style="margin-top:8px">Friends who sign up with your code are linked to you. Referral bonuses apply to real mining activity only.</p>
+    <p class="sub" style="margin-top:8px">Friends who sign up with your code are linked to you. Referral bonuses apply to real points activity only.</p>
     <div class="refbox" style="margin-top:12px">
       <input id="refBonusAmt" type="text" readonly value="Referral bonus: —" />
       <button id="claimBonusBtn" type="button">Claim daily bonus</button>
@@ -287,9 +287,9 @@
   <!-- TOKENOMICS -->
   <section class="card">
     <h2>DIGP tokenomics</h2>
-    <p class="sub">Fixed supply of 100,000,000 DIGP on BNB Smart Chain. No presale — distribution runs through mining and the peer-to-peer programs below.</p>
+    <p class="sub">Fixed supply of 100,000,000 DIGP on BNB Smart Chain. No presale — distribution runs through community points and the peer-to-peer programs below.</p>
     <table>
-      <tr><td>Mining rewards</td><td>50%</td></tr>
+      <tr><td>Community points rewards</td><td>50%</td></tr>
       <tr><td>Liquidity (LP burned at DEX entry)</td><td>15%</td></tr>
       <tr><td>Treasury</td><td>10%</td></tr>
       <tr><td>Marketing &amp; partnerships</td><td>10%</td></tr>
@@ -312,7 +312,7 @@
       <div class="rmstep live">
         <div class="n">1</div>
         <div class="body">
-          <div class="t">Web Mining <span class="tag live">Live now</span></div>
+          <div class="t">Loyalty Points <span class="tag live">Live now</span></div>
           <p>Mine points in 4-hour sessions right here on the web. Referral system on. Every point is recorded server-side.</p>
         </div>
       </div>
@@ -371,7 +371,7 @@
   <!-- SAFETY -->
   <section class="card safe">
     <h2 style="color:#ffd968">Stay safe</h2>
-    <p>DigPay mining is free. Anyone asking you to send money or crypto, or share a seed phrase / private key "for DigPay" is a scammer — this page is the only official mining site. Points have no guaranteed value; they are a record of participation until the DIGP token launches.</p>
+    <p>Earning DigPayMine points is free. Anyone asking you to send money or crypto, or share a seed phrase / private key "for DigPay" is a scammer — this page is the only official points site. Points have no guaranteed value; they are a record of participation until the DIGP token launches.</p>
   </section>
 
   <footer>
@@ -495,7 +495,7 @@ function renderDailyAd(){
   const btn = $("dailyAdBtn"); if (!btn) return;
   $("adsProgress").textContent = adsUsed + "/20 today" + (adsUsed >= 20 ? " — complete ✔" : "");
   if (adGate.stale()) adGate.reset();
-  if (!adsRunning) { btn.disabled = true; btn.textContent = "▶ Start a mining session to unlock daily ads"; stopGateTimer(); return; }
+  if (!adsRunning) { btn.disabled = true; btn.textContent = "▶ Start a points session to unlock daily ads"; stopGateTimer(); return; }
   if (adsUsed >= 20) { btn.disabled = true; btn.textContent = "✔ All 20 daily ads done — back tomorrow"; stopGateTimer(); return; }
   if (adGate.ts > 0) {
     if (adGate.ready()) { btn.disabled = false; btn.textContent = "✅ Claim +1 point"; stopGateTimer(); }
@@ -605,7 +605,7 @@ function renderSocial(){
     if (t.kind === "bot") {
       st.textContent = adsRunning
         ? "Join, then send /verify to @DigPaymineBot — membership is checked for real."
-        : "Start a mining session first, join, then send /verify to @DigPaymineBot.";
+        : "Start a points session first, join, then send /verify to @DigPaymineBot.";
       if (btn) { btn.disabled = false; btn.textContent = "✔ Verify in bot"; }
       return;
     }
@@ -828,7 +828,7 @@ function friendly(msg){
   if (msg.includes("no_active_session_or_max_boost")) return "No running session, or all 5 boosts already used.";
   if (msg.includes("already_claimed_today")) return "Referral bonus already claimed today — come back tomorrow for the next one.";
   if (msg.includes("no_bonus_available")) return "No referral bonus yet — your referrals need to claim points first.";
-  if (msg.includes("no_running_session")) return "Start a mining session first — daily ads are open while a session is running.";
+  if (msg.includes("no_running_session")) return "Start a points session first — daily ads are open while a session is running.";
   if (msg.includes("daily_ad_limit")) return "All 20 daily ads done — come back tomorrow for the next 20.";
   if (msg.includes("verify_via_bot")) return "Telegram tasks are verified by the bot — send /verify to @DigPaymineBot.";
   if (msg.includes("proof_not_approved")) return "Your proof is not approved yet — points are paid only after admin verification.";
@@ -853,7 +853,7 @@ function setMode(m){
   $("tabLogin").classList.toggle("on", m === "login");
   $("refField").classList.toggle("hidden", m === "login");
   $("authBtn").textContent = m === "signup" ? "Create account" : "Log in";
-  $("authTitle").textContent = m === "signup" ? "Start mining" : "Welcome back";
+  $("authTitle").textContent = m === "signup" ? "Start earning points" : "Welcome back";
   setMsg($("authMsg"), "");
 }
 $("tabSignup").onclick = () => setMode("signup");
@@ -973,7 +973,7 @@ async function loadState(){
         const p = document.createElement("p");
         p.className = "sub";
         p.style.cssText = "margin:4px 0 0";
-        p.textContent = "Not mining yet (" + zeroBuf.length + "): " + zeroBuf.join(", ");
+        p.textContent = "No session yet (" + zeroBuf.length + "): " + zeroBuf.join(", ");
         rn.appendChild(p);
         zeroBuf = [];
       }
