@@ -165,6 +165,7 @@
     <div class="rowline">
       <h2>Your points</h2>
       <button class="logout" id="logoutBtn" type="button">Log out</button>
+      <button class="logout" id="deleteAccountBtn" type="button">Delete account</button>
     </div>
     <p class="sub" id="mineEmail"></p>
     <div class="balance">
@@ -190,23 +191,23 @@
 
     <div id="noSession">
       <button class="btn green" id="startBtn" type="button">▶ Start 4-hour session</button>
-      <p class="sub" style="margin-top:10px">Base reward: <b style="color:var(--text)">10 points</b> per completed session. One session at a time.</p>
+      <p class="sub" style="margin-top:10px">Base reward: <b style="color:var(--text)">100 points</b> per completed session. One session at a time.</p>
     </div>
 
     <div id="runningSession" class="hidden">
       <div class="count" id="countdown">04:00:00</div>
       <div class="countlbl">Session running — time left</div>
-      <button class="btn ghost" id="boostBtn" type="button">📺 Watch ad — Boost +50%</button>
+      <button class="btn ghost" id="boostBtn" type="button">📺 Watch ad — Boost +50 points</button>
       <p class="sub" id="boostInfo" style="margin-top:8px"></p>
       <button class="btn ghost hidden" id="megaBtn" type="button">🚀 Mega Boost — fill all 5 boosts</button>
-      <button class="btn ghost hidden" id="guard1Btn" type="button" style="margin-top:8px">🎁 Session guard bonus +2 points</button>
-      <p class="sub" style="margin-top:10px">Each boost lasts 60 minutes, then it drops — come back and re-boost to keep your rate up. A boost still banks the value of the minutes it covered, so nothing is fully lost. Mega Boost (once per session) fills all 5 boosts at once after a longer sponsor visit. At minute 120 a +2 guard bonus unlocks, and a second one at the end of the session — each claimed through a sponsor visit. The button verifies the visit right here, so a boost can't be taken without opening the ad. Ad revenue funds the DIGP liquidity burn at launch.</p>
+      <button class="btn ghost hidden" id="guard1Btn" type="button" style="margin-top:8px">🎁 Session guard bonus +50 points</button>
+      <p class="sub" style="margin-top:10px">Each boost lasts 60 minutes, then it drops — come back and re-boost to keep your rate up. A boost still banks the value of the minutes it covered, so nothing is fully lost. Mega Boost (once per session) fills all 5 boosts at once after a longer sponsor visit. At minute 120 a +50 guard bonus unlocks, and a second one at the end of the session — each claimed through a sponsor visit. The button verifies the visit right here, so a boost can't be taken without opening the ad. Ad revenue funds the DIGP liquidity burn at launch.</p>
     </div>
 
     <div id="claimSession" class="hidden">
       <div class="count">✔</div>
       <div class="countlbl">Session complete</div>
-      <button class="btn ghost hidden" id="guard2Btn" type="button" style="margin-bottom:8px">🎁 Final guard bonus +2 points — claim it first</button>
+      <button class="btn ghost hidden" id="guard2Btn" type="button" style="margin-bottom:8px">🎁 Final guard bonus +50 points — claim it first</button>
       <button class="btn" id="claimBtn" type="button">Claim points</button>
     </div>
 
@@ -217,9 +218,9 @@
   <!-- DAILY ADS -->
   <section class="card hidden" id="adsCard">
     <h2>📺 Daily sponsor ads</h2>
-    <p class="sub">While your points session is running, open sponsor pages for extra points: <b style="color:var(--text)">+1 point per ad</b>, up to <b style="color:var(--text)">20 ads a day</b>. Tap the button, spend a few seconds on the sponsor page, then come back — the button verifies the visit before the point is paid.</p>
+    <p class="sub">While your points session is running, open sponsor pages for extra points: <b style="color:var(--text)">+50 points per ad</b>, up to <b style="color:var(--text)">20 ads a day</b>. Tap the button, spend a few seconds on the sponsor page, then come back — the button verifies the visit before the point is paid.</p>
     <div class="countlbl" id="adsProgress" style="margin:12px 0 8px">0/20 today</div>
-    <button class="btn ghost" id="dailyAdBtn" type="button">📺 Watch ad — +1 point</button>
+    <button class="btn ghost" id="dailyAdBtn" type="button">📺 Watch ad — +50 points</button>
     <div class="msg" id="adsMsg"></div>
   </section>
 
@@ -430,7 +431,7 @@ function renderBoost(){
   if (boostGate.ts > 0) {
     if (gateReady()) {
       btn.disabled = false;
-      btn.textContent = "✅ Apply boost +50%";
+      btn.textContent = "✅ Apply boost +50 points";
       stopBoostTimer();
     } else {
       btn.disabled = true;
@@ -442,7 +443,7 @@ function renderBoost(){
     }
   } else {
     btn.disabled = false;
-    btn.textContent = "📺 Watch ad — Boost +50%";
+    btn.textContent = "📺 Watch ad — Boost +50 points";
     stopBoostTimer();
   }
 }
@@ -474,17 +475,19 @@ function makeGate(key, waitS){
 const adGate = makeGate("dp_ad_gate", 12);
 const megaGate = makeGate("dp_mega_gate", 30);
 const guardGate = makeGate("dp_guard_gate", 12);
+const refGate = makeGate("dp_ref_gate", 12);
+let refBonusAmtVal = null;
 let gateTimer = null;
-function startGateTimer(){ if (!gateTimer) gateTimer = setInterval(() => { renderDailyAd(); renderMega(); renderGuards(); renderSocial(); }, 500); }
-function stopGateTimer(){ if (gateTimer && !adGate.ts && !megaGate.ts && !guardGate.ts && !SOCIAL_TASKS.some(t => socialGates[t.key].ts)) { clearInterval(gateTimer); gateTimer = null; } }
+function startGateTimer(){ if (!gateTimer) gateTimer = setInterval(() => { renderDailyAd(); renderMega(); renderGuards(); renderSocial(); renderRefBonus(); }, 500); }
+function stopGateTimer(){ if (gateTimer && !adGate.ts && !megaGate.ts && !guardGate.ts && !refGate.ts && !SOCIAL_TASKS.some(t => socialGates[t.key].ts)) { clearInterval(gateTimer); gateTimer = null; } }
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) { let ch = false; [adGate, megaGate, guardGate].forEach(gt => { if (gt.markLeft()) ch = true; }); SOCIAL_TASKS.forEach(t => { if (socialGates[t.key].markLeft()) ch = true; }); if (ch) { renderDailyAd(); renderMega(); renderGuards(); renderSocial(); } }
+  if (document.hidden) { let ch = false; [adGate, megaGate, guardGate, refGate].forEach(gt => { if (gt.markLeft()) ch = true; }); SOCIAL_TASKS.forEach(t => { if (socialGates[t.key].markLeft()) ch = true; }); if (ch) { renderDailyAd(); renderMega(); renderGuards(); renderSocial(); renderRefBonus(); } }
 });
 window.addEventListener("blur", () => {
-  let ch = false; [adGate, megaGate, guardGate].forEach(gt => { if (gt.markLeft()) ch = true; }); SOCIAL_TASKS.forEach(t => { if (socialGates[t.key].markLeft()) ch = true; }); if (ch) { renderDailyAd(); renderMega(); renderGuards(); renderSocial(); }
+  let ch = false; [adGate, megaGate, guardGate, refGate].forEach(gt => { if (gt.markLeft()) ch = true; }); SOCIAL_TASKS.forEach(t => { if (socialGates[t.key].markLeft()) ch = true; }); if (ch) { renderDailyAd(); renderMega(); renderGuards(); renderSocial(); renderRefBonus(); }
 });
 
-// ---- Daily sponsor ads: +1 point per verified visit, max 20/day ----
+// ---- Daily sponsor ads: +50 points per verified visit, max 20/day ----
 let adsUsed = 0, adsRunning = false;
 async function loadAdsStatus(){
   const { data, error } = await sb.rpc("daily_ads_status");
@@ -498,9 +501,9 @@ function renderDailyAd(){
   if (!adsRunning) { btn.disabled = true; btn.textContent = "▶ Start a points session to unlock daily ads"; stopGateTimer(); return; }
   if (adsUsed >= 20) { btn.disabled = true; btn.textContent = "✔ All 20 daily ads done — back tomorrow"; stopGateTimer(); return; }
   if (adGate.ts > 0) {
-    if (adGate.ready()) { btn.disabled = false; btn.textContent = "✅ Claim +1 point"; stopGateTimer(); }
+    if (adGate.ready()) { btn.disabled = false; btn.textContent = "✅ Claim +50 points"; stopGateTimer(); }
     else { btn.disabled = true; btn.textContent = !adGate.left ? "⏳ Open the sponsor page first, then come back…" : "⏳ Verifying here… " + adGate.remain() + "s"; startGateTimer(); }
-  } else { btn.disabled = false; btn.textContent = "📺 Watch ad — +1 point"; stopGateTimer(); }
+  } else { btn.disabled = false; btn.textContent = "📺 Watch ad — +50 points"; stopGateTimer(); }
 }
 $("dailyAdBtn").onclick = async () => {
   if (adGate.ts === 0) {
@@ -515,7 +518,7 @@ $("dailyAdBtn").onclick = async () => {
   const { data, error } = await sb.rpc("claim_daily_ad");
   adGate.reset();
   if (error) setMsg($("adsMsg"), friendly(error.message));
-  else { adsUsed = data.used; setMsg($("adsMsg"), "Ad verified: +1 point added. " + data.remaining + " daily ads left today.", true); }
+  else { adsUsed = data.used; setMsg($("adsMsg"), "Ad verified: +50 points added. " + data.remaining + " daily ads left today.", true); }
   renderDailyAd();
   loadState();
 };
@@ -766,10 +769,10 @@ function renderGuards(){
   g2.classList.toggle("hidden", !show2);
   if (!show1 && !show2) { stopGateTimer(); return; }
   if (guardGate.stale()) guardGate.reset();
-  [[g1, show1, "🎁 Session guard bonus +2 points"], [g2, show2, "🎁 Final guard bonus +2 points — claim it first"]].forEach(([btn, show, label]) => {
+  [[g1, show1, "🎁 Session guard bonus +50 points"], [g2, show2, "🎁 Final guard bonus +50 points — claim it first"]].forEach(([btn, show, label]) => {
     if (!show) return;
     if (guardGate.ts > 0) {
-      if (guardGate.ready()) { btn.disabled = false; btn.textContent = "✅ Claim guard bonus +2"; }
+      if (guardGate.ready()) { btn.disabled = false; btn.textContent = "✅ Claim guard bonus +50"; }
       else { btn.disabled = true; btn.textContent = !guardGate.left ? "⏳ Open the sponsor page first, then come back…" : "⏳ Verifying here… " + guardGate.remain() + "s"; }
     } else { btn.disabled = false; btn.textContent = label; }
   });
@@ -887,6 +890,15 @@ $("authForm").addEventListener("submit", async (e) => {
 });
 
 $("logoutBtn").onclick = async () => { await sb.auth.signOut(); };
+$("deleteAccountBtn").onclick = async () => {
+  if (!confirm("Delete your account and all your data permanently? This cannot be undone.")) return;
+  if (!confirm("Are you sure? Your points and history will be erased.")) return;
+  const { error } = await sb.rpc("delete_my_account");
+  if (error) { alert("Could not delete account: " + error.message); return; }
+  await sb.auth.signOut();
+  alert("Your account and data have been deleted.");
+  location.reload();
+};
 
 $("forgotLink").onclick = async (e) => {
   e.preventDefault();
@@ -1009,9 +1021,10 @@ async function loadState(){
 
   const { data: bonusAmt } = await sb.rpc("my_referral_bonus");
   if (typeof bonusAmt === "number") {
+    refBonusAmtVal = bonusAmt;
     $("refBonusAmt").value = "Referral bonus: " + fmt(bonusAmt) + " pts";
-    $("claimBonusBtn").disabled = bonusAmt <= 0;
   }
+  renderRefBonus();
 
   const { data: sessions, error: sErr } = await sb.from("mining_sessions")
     .select("*").eq("claimed", false)
@@ -1108,12 +1121,31 @@ $("claimBtn").onclick = async () => {
   loadState();
 };
 
+function renderRefBonus(){
+  const btn = $("claimBonusBtn"); if (!btn) return;
+  if (refGate.stale()) refGate.reset();
+  if (refBonusAmtVal != null && refBonusAmtVal <= 0) { btn.disabled = true; btn.textContent = "Claim daily bonus"; stopGateTimer(); return; }
+  if (refGate.ts > 0) {
+    if (refGate.ready()) { btn.disabled = false; btn.textContent = "✅ Claim referral bonus"; stopGateTimer(); }
+    else { btn.disabled = true; btn.textContent = !refGate.left ? "⏳ Open the sponsor page first, then come back…" : "⏳ Verifying here… " + refGate.remain() + "s"; startGateTimer(); }
+  } else { btn.disabled = false; btn.textContent = "📺 Watch ad — Claim daily bonus"; stopGateTimer(); }
+}
 $("claimBonusBtn").onclick = async () => {
+  if (refBonusAmtVal != null && refBonusAmtVal <= 0) { renderRefBonus(); return; }
+  if (refGate.ts === 0) {
+    window.open(SMARTLINK, "_blank");
+    refGate.arm();
+    setMsg($("mineMsg"), "Sponsor page opened in a new tab. Spend a few seconds there, then come back — this button verifies the visit before the referral bonus can be claimed.", true);
+    renderRefBonus();
+    return;
+  }
+  if (!refGate.ready()) { renderRefBonus(); return; }
   $("claimBonusBtn").disabled = true;
   const { data, error } = await sb.rpc("claim_referral_bonus");
+  refGate.reset();
   if (error) setMsg($("mineMsg"), friendly(error.message));
   else setMsg($("mineMsg"), "Referral bonus claimed: +" + fmt(data) + " points added to your balance.", true);
-  $("claimBonusBtn").disabled = false;
+  renderRefBonus();
   loadState();
 };
 
