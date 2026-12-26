@@ -227,14 +227,14 @@
   <!-- DAILY SOCIAL TASKS -->
   <section class="card hidden" id="socialCard">
     <h2>🤝 Daily social tasks</h2>
-    <p class="sub">Follow DigPayMine on every channel — <b style="color:var(--text)">+1 point per task</b>, once a day each, while your points session is running. <b style="color:var(--text)">Points are paid only after your membership is verified</b> — visiting a page is not enough. Telegram tasks are checked automatically by our bot; for the other channels, submit your username/number and our admin checks it against the real member/follower list.</p>
+    <p class="sub">Follow DigPayMine on every channel — <b style="color:var(--text)">+50 points per task</b>, once a day each, while your points session is running. <b style="color:var(--text)">Points are paid only after your membership is verified</b> — visiting a page is not enough. Telegram tasks are checked automatically by our bot; for the other channels, submit your username/number and our admin checks it against the real member/follower list.</p>
     <div style="margin-top:8px" id="socialList"></div>
     <div class="msg" id="socialMsg"></div>
   </section>
   <!-- ADMIN: SOCIAL PROOF REVIEW (only shown for the DigPay admin login) -->
   <section class="card hidden" id="adminCard">
     <h2>🛡️ Admin — social proof review</h2>
-    <p class="sub">Pending proofs from users. Check each handle against the real follower/member list, then approve or reject. Approving credits today's +1 point when their points session is running.</p>
+    <p class="sub">Pending proofs from users. Check each handle against the real follower/member list, then approve or reject. Approving credits today's +50 points when their points session is running.</p>
     <div id="adminProofList" style="margin-top:8px"></div>
     <div class="msg" id="adminMsg"></div>
     <button class="btn ghost" id="adminRefreshBtn" type="button" style="margin-top:10px">↻ Refresh list</button>
@@ -651,7 +651,7 @@ async function claimManual(t){
   if (error) { setMsg($("socialMsg"), friendly(error.message)); btn.disabled = false; }
   else {
     if (data && typeof data === "object") socialDone = data;
-    setMsg($("socialMsg"), "Verified: +1 point added. Come back tomorrow for the next round.", true);
+    setMsg($("socialMsg"), "Verified: +50 points added. Come back tomorrow for the next round.", true);
   }
   renderSocial();
   loadState();
@@ -699,7 +699,7 @@ async function reviewProof(p, approve, btn){
   if (error) { setMsg($("adminMsg"), friendly(error.message)); btn.disabled = false; return; }
   setMsg($("adminMsg"), approve
     ? ("Approved " + p.task + " (" + p.handle + ")" +
-       (data && data.credited ? " — +1 point credited." :
+       (data && data.credited ? " — +50 points credited." :
         data && data.reason === "no_session" ? " — no session running; user claims later." :
         data && data.reason === "already" ? " — today's point already claimed." : "."))
     : ("Rejected " + p.task + " (" + p.handle + ")."), true);
